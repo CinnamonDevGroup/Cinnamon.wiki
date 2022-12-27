@@ -17,7 +17,7 @@ type IncomingData struct{
 
 ### JSON: datatype
 Type of raw data being sent over JSON field rawdata.
-#### Valid JSON Data APIv1
+#### Valid JSON Data
 	- minecraft
 
 ### JSON: rawdata
