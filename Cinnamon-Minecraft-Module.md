@@ -21,7 +21,7 @@ type Data struct {
 ```
 
 ### JSON: datatype
-Type of raw data being sent over JSON field rawdata.
+Type of JSON data being sent over JSON:rawdata.
 #### Valid JSON Data
 	- authenticate
 	- playerjoinevent
@@ -109,7 +109,20 @@ type PlayerJoin struct {
 }
 ```
 
-#### JSON uuid:
+#### JSON: uuid
 Minecraft UUID of player that joined Minecraft server.
 ##### Valid JSON Data
 String
+
+# Websocket APIv1 Outbound
+Valid API requests outbound from bot to client.
+```
+type OutboundData struct {
+	DataType string          `json:"datatype"`
+	RawData  json.RawMessage `json:"rawdata"`
+	API      int             `json:"version"`
+}
+```
+
+## JSON: datatype
+Type of JSON data being sent over JSON:rawdata
