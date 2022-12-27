@@ -46,9 +46,9 @@ type Data struct {
 ### JSON: datatype
 Type of JSON data being sent over JSON:rawdata.
 #### Valid JSON Data
-	- authenticate
-	- playerjoinevent
-	- playermessageevent
+string `authenticate`
+string `playerjoinevent`
+string `playermessageevent`
 
 ### JSON: rawdata
 Raw JSON data, differs according to datatype.
