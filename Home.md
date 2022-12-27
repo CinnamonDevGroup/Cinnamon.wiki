@@ -1,0 +1,1 @@
+This is Cinnamon's Wiki, here you'll find information about each of Cinnamon's modules and their APIs.
