@@ -6,6 +6,8 @@ This module provides the ability for guilds to integrate their Minecraft servers
 
 # Websocket APIv1 Inbound
 
+Valid API requests inbound from client.
+
 ## websocket.datatype: minecraft
 First JSON message to the bot must always be of datatype "authenticate", if first message isn't of datatype "authenticate" then bot closes connection with HTTP Status 401 (Unauthorized). 
 
