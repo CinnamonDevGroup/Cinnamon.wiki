@@ -86,7 +86,7 @@ Default channel (ID) where to send messages sent to when receiving events that r
 String
 
 #### JSON: GuildID
-Default guild (ID) that the bot is linked to.
+Default guild (ID) that the client is linked to.
 ##### Valid JSON Data
 String
 
