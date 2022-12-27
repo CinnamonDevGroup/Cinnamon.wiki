@@ -7,6 +7,29 @@ This module provides the ability for guilds to integrate their Minecraft servers
 # Websocket APIv1 Inbound
 
 Valid API requests inbound from client.
+```
+type IncomingData struct{
+	DataType   string          `json:"datatype"`
+	RawData    json.RawMessage `json:"rawdata"`
+	APIVersion int             `json:"version"`
+}
+```
+
+### JSON: datatype
+Type of raw data being sent over JSON field rawdata.
+#### Valid JSON Data APIv1
+	- minecraft
+
+### JSON: rawdata
+Raw JSON data, differs according to datatype.
+#### Valid JSON Data
+RAW JSON
+
+### APIVersion
+API Version being handled by client connecting to the bot. Data sent over the websocket is handled according to API version negotiated.
+#### Valid JSON Data
+int: 1
+
 
 ## websocket.datatype: minecraft
 First JSON message to the bot must always be of datatype "authenticate", if first message isn't of datatype "authenticate" then bot closes connection with HTTP Status 401 (Unauthorized). 
