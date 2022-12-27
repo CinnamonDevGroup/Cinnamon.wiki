@@ -190,3 +190,20 @@ Discord username of player authenticated into server. To be used to set minecraf
 String
 
 ## OutboundData.datatype: `playerauthkickevent`
+Called in response to InboundData.datatype: `playerjoinevent` if user has not linked their Discord account with the bot.
+
+### OutboundData.rawdata: 
+```
+type kickForAuth struct {
+	UUID    string `json:"uuid"`
+	AuthKey string `json:"authkey"`
+}
+```
+
+#### JSON: uuid
+UUID of minecraft user to kick.
+##### Valid JSON
+String
+
+#### JSON: authkey
+Authentication key linked with Minecraft player. When player kicked from server, display instruction on how to link account with their discord account, as well as this authentication key.
