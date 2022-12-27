@@ -18,7 +18,7 @@ type IncomingData struct{
 ### JSON: datatype
 Type of raw data being sent over JSON field rawdata.
 #### Valid JSON Data
-	- minecraft
+string: `minecraft`
 
 ### JSON: rawdata
 Raw JSON data, differs according to datatype.
@@ -28,7 +28,7 @@ RAW JSON
 ### APIVersion
 API Version being handled by client connecting to the bot. Data sent over the websocket is handled according to API version negotiated.
 #### Valid JSON Data
-int: 1
+int: `1`
 
 
 ## websocket.datatype: minecraft
