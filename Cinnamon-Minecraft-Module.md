@@ -4,6 +4,41 @@ To include this feature, you must build Cinnamon with build tags `minecraft`
 
 This module provides the ability for guilds to integrate their Minecraft servers with their respective guild.
 
+# Websocket API Negotiation
+When connecting to the websocket API, first JSON message should always be of IncomindData.datatype: `negotiateapi` containing the max supported API of the client. The bot replies with the highest API compatible between both client and server.
+## Inbound
+```
+type IncomingData struct {
+	DataType   string          `json:"datatype"`
+	RawData    json.RawMessage `json:"rawdata"`
+}
+```
+
+### IncomingData.DataType: `negotiateapi`
+```
+type NegotiateAPI struct {
+	APIVersion int `json:"version"`
+}
+```
+
+#### JSON: version
+Maximum API supported by client.
+##### Valid JSON
+int
+
+## Outbound
+```
+type NegotiateAPI struct {
+	APIVersion int `json:"version"`
+}
+```
+### JSON: version
+Highest API version appropriate to use between client and bot.
+#### Valid JSON Data
+int
+
+
+
 # Websocket APIv1 IncomingData
 
 Valid API requests inbound from client.
@@ -26,7 +61,7 @@ Raw JSON data, differs according to datatype.
 RAW JSON
 
 ### JSON: `version`
-API Version being handled by client connecting to the bot. Data sent over the websocket is handled according to API version negotiated.
+API Version decided by the bot after negotiating API.
 #### Valid JSON Data
 int: `1`
 
@@ -64,7 +99,7 @@ String
 
 
 ### IncomingData.rawdata.datatype: `authenticate`
-Always sent immediately after establishing connection to websocket. If first message datatype is not authenticate, bot closes connection with HTTP Status 401 (Unauthorized). If authentication is successful, bot responds with HTTP Status 200 (OK) and keeps connection alive. If authentication fails, bot closes connection  with HTTP Status 401 (Unauthorized).
+Always sent immediately after negotiating API version over websocket. If message datatype is not authenticate, bot closes connection with HTTP Status 401 (Unauthorized). If authentication is successful, bot responds with HTTP Status 200 (OK) and keeps connection alive. If authentication fails, bot closes connection  with HTTP Status 401 (Unauthorized).
 
 #### IncomingData.rawdata.rawdata:
 ```
