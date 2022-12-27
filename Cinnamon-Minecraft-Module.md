@@ -4,7 +4,7 @@ To include this feature, you must build Cinnamon with build tags `minecraft`
 
 This module provides the ability for guilds to integrate their Minecraft servers with their respective guild.
 
-# Websocket APIv1 Inbound
+# Websocket APIv1 IncomingData
 
 Valid API requests inbound from client.
 ```
@@ -140,7 +140,7 @@ Minecraft UUID of player that joined Minecraft server.
 ##### Valid JSON Data
 String
 
-# Websocket APIv1 Outbound
+# Websocket APIv1 OutboundData
 Valid API requests outbound from bot to client.
 ```
 type OutboundData struct {
