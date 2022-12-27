@@ -31,10 +31,10 @@ API Version being handled by client connecting to the bot. Data sent over the we
 int: `1`
 
 
-## websocket.datatype: minecraft
+## IncomingData.datatype: minecraft
 First JSON message to the bot must always be of datatype "authenticate", if first message isn't of datatype "authenticate" then bot closes connection with HTTP Status 401 (Unauthorized). 
 
-### websocket.rawdata:
+### IncomingData.rawdata:
 ```
 type Data struct {
 	DataType string          `json:"datatype"`
@@ -63,10 +63,10 @@ Authentication key provided by bot.
 String
 
 
-### websocket.rawdata.datatype: authenticate
+### IncomingData.rawdata.datatype: authenticate
 Always sent immediately after establishing connection to websocket. If first message datatype is not authenticate, bot closes connection with HTTP Status 401 (Unauthorized). If authentication is successful, bot responds with HTTP Status 200 (OK) and keeps connection alive. If authentication fails, bot closes connection  with HTTP Status 401 (Unauthorized).
 
-#### websocket.rawdata.rawdata:
+#### IncomingData.rawdata.rawdata:
 ```
 type Authenticate struct {
 	AuthKey        string `json:"authkey"`
@@ -91,10 +91,10 @@ Default guild (ID) that the client is linked to.
 String
 
 
-### websocket.rawdata.datatype: playermessageevent
+### IncomingData.rawdata.datatype: playermessageevent
 Sent whenever a player sends a public message to the Minecraft chat.
 
-#### websocket.rawdata.data: 
+#### IncomingData.rawdata.rawdata: 
 ```
 type ChatMessage struct {
 	UUID  string `json:"uuid"`
@@ -125,9 +125,10 @@ String
 String
 
 
-### websocket.rawdata.datatype: playerjoinevent
+### IncomingData.rawdata.datatype: playerjoinevent
+Sent whenever a player logs into minecraft server. See OutboundData.datatype: `playerauthkickevent` `playerauthevent` `usernotfoundevent` to see what responses to expect.
 
-#### websocket.rawdata.data
+#### IncomingData.rawdata.rawdata
 ```
 type PlayerJoin struct {
 	UUID     string `json:"uuid"`
@@ -152,9 +153,9 @@ type OutboundData struct {
 ## JSON: datatype
 Type of JSON data being sent over JSON:rawdata
 ### Valid JSON Data
-string `playerauthkickevent`
+string `playerauthkickevent` 
 
-string `playerauthevent`
+string `playerauthevent` 
 
 string `usernotfoundevent`
 
@@ -167,3 +168,23 @@ RAW JSON
 API version negotiated between bot and client.
 ### Valid JSON Data
 int `1`
+
+## OutboundData.datatype: playerauthevent
+Called in response to IncomingData.datatype: `playerjoinevent` if player authentication successful. If successful.
+
+### OutboundData.rawdata:
+```
+type playerAuthSuccessful struct {
+	UUID     string `json:"uuid"`
+	Username string `json:"username"`
+}
+```
+#### JSON: uuid
+UUID of player authenticated into server.
+##### Valid JSON
+String
+
+#### JSON: username
+Discord username of player authenticated into server. To be used to set minecraft nickname of player to this depending on the configuration.
+##### Valid JSON Data
+String
