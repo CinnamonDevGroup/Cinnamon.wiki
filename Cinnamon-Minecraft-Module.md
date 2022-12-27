@@ -53,7 +53,7 @@ string `playerjoinevent`
 string `playermessageevent`
 
 ### JSON: rawdata
-Raw JSON data, differs according to datatype.
+Raw JSON data, differs according to JSON:datatype.
 #### Valid JSON Data
 RAW JSON
 
@@ -151,3 +151,19 @@ type OutboundData struct {
 
 ## JSON: datatype
 Type of JSON data being sent over JSON:rawdata
+### Valid JSON Data
+string `playerauthkickevent`
+
+string `playerauthevent`
+
+string `usernotfoundevent`
+
+## JSON: rawdata
+Raw JSON data, differs according to JSON:datatype
+### Valid JSON Data
+RAW JSON
+
+## JSON: version
+API version negotiated between bot and client.
+### Valid JSON Data
+int `1`
