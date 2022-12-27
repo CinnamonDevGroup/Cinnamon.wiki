@@ -202,8 +202,25 @@ type kickForAuth struct {
 
 #### JSON: uuid
 UUID of minecraft user to kick.
-##### Valid JSON
+##### Valid JSON Data
 String
 
 #### JSON: authkey
 Authentication key linked with Minecraft player. When player kicked from server, display instruction on how to link account with their discord account, as well as this authentication key.
+##### Valid JSON Data
+String
+
+## OutboundData.datatype: `usernotfoundevent`
+Called in response to InboundData.datatype: `playerjoinevent` if user is not present in server. User should be kicked depending on client configuration.
+
+### OutboundData.rawdata:
+```
+type kickForNotOnServer struct {
+	UUID string `json:"uuid"`
+}
+```
+
+#### JSON: uuid
+UUID of minecraft player not found present in discord server.
+##### Valid JSON Data
+String
